@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Velvet Companions — Independent Companion Directory</title>
+<style>
+  :root {
+    --deep:       #0B0A09;
+    --mid:        #161310;
+    --muted:      #1E1B17;
+    --card:       #211E1A;
+    --gold:       #C4A068;
+    --gold-light: #D4B880;
+    --gold-dim:   rgba(196,160,104,0.15);
+    --copper:     #9B6B4A;
+    --sage:       #7A9E8A;
+    --cream:      #F5EDE8;
+    --cream-dim:  rgba(245,237,232,0.6);
+    --cream-faint:rgba(245,237,232,0.25);
+    --border:     rgba(196,160,104,0.12);
+    --border-mid: rgba(196,160,104,0.2);
+    --radius:     12px;
+    --font-display: 'Georgia', serif;
+    --font-body: system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--deep); color: var(--cream); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(11,10,9,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .nav-brand { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.02em; color: var(--cream); }
+  .nav-brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--cream-faint); }
+  .nav-links a:hover { color: var(--gold); transition: color 0.2s; }
+  .nav-cta { background: var(--gold); color: var(--deep); border: none; border-radius: 100px; padding: 0.45rem 1.2rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--gold-light); }
+  .trust-bar { background: var(--muted); border-bottom: 1px solid var(--border); padding: 0.55rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream-dim); }
+  .trust-bar .dot { color: var(--border-mid); }
+  .trust-bar .badge { display: flex; align-items: center; gap: 0.3rem; }
+  .trust-badge-icon { color: var(--sage); font-size: 0.85em; }
+  .hero { padding: 5rem 1.5rem 4rem; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(196,160,104,0.1) 0%, transparent 65%); max-width: 680px; margin: 0 auto; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.2rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 24px; height: 1px; background: var(--sage); opacity: 0.5; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.2; margin-bottom: 1.25rem; color: var(--cream); }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p { color: var(--cream-dim); font-size: 1rem; line-height: 1.8; margin-bottom: 2.25rem; }
+  .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--deep); border: none; border-radius: 100px; padding: 0.75rem 1.85rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border-mid); border-radius: 100px; padding: 0.75rem 1.85rem; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  section { padding: 4rem 1.5rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--cream); line-height: 1.25; margin-bottom: 0.75rem; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body { color: var(--cream-dim); font-size: 0.95rem; line-height: 1.75; max-width: 560px; }
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .how-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+  .how-number { font-family: var(--font-display); font-size: 2.5rem; color: var(--gold); opacity: 0.35; line-height: 1; margin-bottom: 0.75rem; }
+  .how-card h3 { font-size: 1rem; font-weight: 600; color: var(--cream); margin-bottom: 0.5rem; }
+  .how-card p { font-size: 0.875rem; color: var(--cream-dim); line-height: 1.65; }
+  .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filter-chip { padding: 0.4rem 1rem; border-radius: 100px; background: var(--muted); border: 1px solid var(--border); color: var(--cream-dim); font-size: 0.78rem; letter-spacing: 0.04em; cursor: pointer; transition: all 0.15s; }
+  .filter-chip:hover, .filter-chip.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+  .creator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+  .creator-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s, transform 0.2s; cursor: pointer; }
+  .creator-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .creator-card.placeholder { opacity: 0.5; cursor: default; }
+  .creator-card.placeholder:hover { transform: none; border-color: var(--border); }
+  .card-photo-placeholder { width: 100%; aspect-ratio: 4/5; background: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .card-photo { width: 100%; aspect-ratio: 4/5; background: var(--muted); display: flex; align-items: center; justify-content: center; position: relative; }
+  .verified-badge { position: absolute; top: 0.6rem; right: 0.6rem; background: rgba(11,10,9,0.85); border: 1px solid var(--sage); color: var(--sage); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 100px; display: flex; align-items: center; gap: 0.25rem; }
+  .card-body { padding: 1.1rem 1.25rem 1.25rem; }
+  .card-name { font-family: var(--font-display); font-size: 1.2rem; color: var(--cream); margin-bottom: 0.2rem; }
+  .card-tagline { font-size: 0.8rem; color: var(--cream-dim); margin-bottom: 0.75rem; }
+  .card-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+  .tag { padding: 0.2rem 0.6rem; border-radius: 100px; background: var(--gold-dim); border: 1px solid rgba(196,160,104,0.2); color: var(--gold); font-size: 0.7rem; letter-spacing: 0.04em; }
+  .card-price { font-size: 0.8rem; color: var(--cream-dim); margin-bottom: 0.75rem; }
+  .card-price strong { color: var(--cream); }
+  .card-btn { width: 100%; background: transparent; border: 1px solid var(--border-mid); color: var(--cream); border-radius: 8px; padding: 0.55rem; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
+  .card-btn:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+  .coming-soon-body { padding: 1.75rem; text-align: center; }
+  .coming-soon-body p { font-size: 0.85rem; color: var(--cream-dim); margin-top: 0.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .service-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .service-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--cream); }
+  .service-card p { font-size: 0.85rem; color: var(--cream-dim); line-height: 1.6; }
+  .service-price { display: inline-block; margin-top: 0.75rem; font-size: 0.75rem; color: var(--gold); letter-spacing: 0.04em; font-weight: 500; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+  .feature-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .feature-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); margin-top: 0.45rem; }
+  .feature-item h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--cream); }
+  .feature-item p { font-size: 0.82rem; color: var(--cream-dim); line-height: 1.6; }
+  .creators-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 2.5rem; }
+  @media (max-width: 640px) { .creators-split { grid-template-columns: 1fr; } }
+  .creators-benefits { display: flex; flex-direction: column; gap: 1rem; }
+  .benefit { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .benefit-check { flex-shrink: 0; color: var(--sage); font-size: 1rem; margin-top: 0.1rem; }
+  .benefit h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--cream); }
+  .benefit p { font-size: 0.82rem; color: var(--cream-dim); line-height: 1.6; }
+  .creator-cta-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; }
+  .creator-cta-box h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--cream); margin-bottom: 0.75rem; }
+  .creator-cta-box p { font-size: 0.88rem; color: var(--cream-dim); line-height: 1.7; margin-bottom: 1.5rem; }
+  .faq-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .faq-q { width: 100%; text-align: left; padding: 1.1rem 1.4rem; background: none; border: none; cursor: pointer; color: var(--cream); font-family: var(--font-body); font-size: 0.92rem; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-q:hover { color: var(--gold); }
+  .faq-chevron { flex-shrink: 0; color: var(--gold); font-size: 1.1rem; transition: transform 0.2s; }
+  .faq-chevron.open { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0.9rem 1.4rem 1.1rem; font-size: 0.87rem; color: var(--cream-dim); line-height: 1.75; border-top: 1px solid var(--border); }
+  .faq-a.open { display: block; }
+  .notify-section { background: var(--muted); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3.5rem 1.5rem; text-align: center; }
+  .notify-section h2 { font-family: var(--font-display); font-size: 1.9rem; color: var(--cream); margin-bottom: 0.5rem; }
+  .notify-section p { color: var(--cream-dim); font-size: 0.9rem; margin-bottom: 1.75rem; }
+  .notify-form { display: flex; gap: 0.5rem; max-width: 420px; margin: 0 auto; flex-wrap: wrap; }
+  .notify-form input { flex: 1; min-width: 200px; background: var(--card); border: 1px solid var(--border-mid); color: var(--cream); border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; }
+  .notify-form input::placeholder { color: var(--cream-faint); }
+  .notify-form input:focus { outline: none; border-color: var(--gold); }
+  .notify-form button { background: var(--gold); color: var(--deep); border: none; border-radius: 8px; padding: 0.7rem 1.4rem; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .notify-form button:hover { background: var(--gold-light); }
+  .notify-success { color: var(--sage); font-size: 0.9rem; margin-top: 1rem; display: none; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 auto; }
+  footer { padding: 2.5rem 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .footer-brand { font-family: var(--font-display); font-size: 1.1rem; color: var(--cream-dim); }
+  .footer-brand span { color: var(--gold); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--cream-faint); }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-legal { font-size: 0.73rem; color: rgba(245,237,232,0.2); max-width: 520px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">Velvet <span>Companions</span></div>
+  <div class="nav-links">
+    <a href="#directory">Directory</a>
+    <a href="#services">Services</a>
+    <a href="#creators">For Creators</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <button class="nav-cta">Browse Companions</button>
+</nav>
+<div class="trust-bar">
+  <span class="badge"><span class="trust-badge-icon">✓</span> Age-verified by Yoti</span>
+  <span class="dot">·</span>
+  <span class="badge"><span class="trust-badge-icon">✓</span> UK-registered company</span>
+  <span class="dot">·</span>
+  <span class="badge"><span class="trust-badge-icon">✓</span> Discreet billing</span>
+  <span class="dot">·</span>
+  <span class="badge"><span class="trust-badge-icon">✓</span> Data stays in UK</span>
+  <span class="dot">·</span>
+  <span class="badge"><span class="trust-badge-icon">✓</span> Creator-owned platform</span>
+</div>
+<div style="max-width:900px;margin:0 auto">
+  <div class="hero">
+    <div class="hero-eyebrow">Independent · Verified · Discreet</div>
+    <h1>Where <em>genuine connection</em> meets professional discretion</h1>
+    <p>Velvet Companions is an independent directory of verified adult creators. Every profile is age-verified, every billing charge is discreet, and every creator keeps full control of their work.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('directory').scrollIntoView({behavior:'smooth'})">Browse Companions</button>
+      <button class="btn-ghost" onclick="document.getElementById('creators').scrollIntoView({behavior:'smooth'})">Join as a Creator</button>
+    </div>
+  </div>
+</div>
+<hr class="divider" style="max-width:900px">
+<section id="how">
+  <div class="section-label">For Clients</div>
+  <h2 class="section-title">How it <em>works</em></h2>
+  <p class="section-body">Browse, connect, and experience — with confidence that every step is safe, legal, and handled with care.</p>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-number">01</div><h3>Browse and verify</h3><p>Every profile is real and age-verified. Filter by vibe, services, or location. No catfishing, no fake profiles.</p></div>
+    <div class="how-card"><div class="how-number">02</div><h3>Subscribe or connect</h3><p>Access content from £15/month, unlock pay-per-view from £5, or reach out directly. All payments are discreet.</p></div>
+    <div class="how-card"><div class="how-number">03</div><h3>Enjoy with confidence</h3><p>Your data stays in the UK. Our platform is a registered UK company. If something isn't right, our support team is here.</p></div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="directory">
+  <div class="section-label">The Directory</div>
+  <h2 class="section-title">Our <em>companions</em></h2>
+  <p class="section-body" style="margin-bottom:1.75rem">A curated collection of independent creators — each with their own voice, aesthetic, and offerings.</p>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterVibes('all',this)">All</button>
+    <button class="filter-chip" onclick="filterVibes('intimate',this)">Intimate</button>
+    <button class="filter-chip" onclick="filterVibes('artistic',this)">Artistic</button>
+    <button class="filter-chip" onclick="filterVibes('playful',this)">Playful</button>
+    <button class="filter-chip" onclick="filterVibes('dominant',this)">Dominant</button>
+    <button class="filter-chip" onclick="filterVibes('submissive',this)">Submissive</button>
+    <button class="filter-chip" onclick="filterVibes('fetish',this)">Fetish</button>
+  </div>
+  <div class="creator-grid" id="creatorGrid">
+    <div class="creator-card" data-vibes="intimate artistic playful">
+      <div class="card-photo" style="position:relative">
+        <div class="card-photo-placeholder" style="background:linear-gradient(135deg,#1E1B17 0%,#2a2218 100%)">🌸</div>
+        <div class="verified-badge">✓ Verified</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Nelly the Nymph</div>
+        <div class="card-tagline">Dark romantic · Content creator · South East England</div>
+        <div class="card-tags"><span class="tag">Intimate</span><span class="tag">Artistic</span><span class="tag">Playful</span></div>
+        <div class="card-price">Subscription from <strong>£15/mo</strong> &nbsp;·&nbsp; PPV from <strong>£5</strong></div>
+        <button class="card-btn" onclick="window.open('https://nellythenymph.com','_blank')">View Profile</button>
+      </div>
+    </div>
+    <div class="creator-card placeholder" data-vibes="dominant fetish">
+      <div class="card-photo-placeholder" style="background:#1E1B17">💜</div>
+      <div class="coming-soon-body"><div class="card-name" style="font-family:Georgia,serif;font-size:1.1rem;color:rgba(245,237,232,0.4)">Coming Soon</div><p>A new companion will be joining shortly.</p></div>
+    </div>
+    <div class="creator-card placeholder" data-vibes="artistic submissive">
+      <div class="card-photo-placeholder" style="background:#1E1B17">🖤</div>
+      <div class="coming-soon-body"><div class="card-name" style="font-family:Georgia,serif;font-size:1.1rem;color:rgba(245,237,232,0.4)">Coming Soon</div><p>A new companion will be joining shortly.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="services">
+  <div class="section-label">What's on offer</div>
+  <h2 class="section-title">Services &amp; <em>pricing</em></h2>
+  <p class="section-body">Each creator sets their own rates. The prices below reflect current Nelly the Nymph pricing.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">📷</div><h3>Content Library</h3><p>Full access to photo sets, video clips, and archived content. New uploads weekly.</p><span class="service-price">From £15 / month</span></div>
+    <div class="service-card"><div class="service-icon">💬</div><h3>Direct Messaging</h3><p>Real-time messaging with your companion, included with subscription.</p><span class="service-price">Included with subscription</span></div>
+    <div class="service-card"><div class="service-icon">🔒</div><h3>Pay-Per-View</h3><p>Unlock premium individual content without a subscription. From photo sets to longer videos.</p><span class="service-price">From £5 per item</span></div>
+    <div class="service-card"><div class="service-icon">📅</div><h3>In-Person Sessions</h3><p>Book a meet &amp; greet or session directly. ID verification required.</p><span class="service-price">On request</span></div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="about">
+  <div class="section-label">Why Velvet Companions</div>
+  <h2 class="section-title">Built <em>differently</em></h2>
+  <p class="section-body">Most adult platforms extract value from creators. We don't. This is a cooperative — the people on the platform are the platform.</p>
+  <div class="features-grid">
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Creator-owned</h4><p>Velvet Companions Ltd is owned by the creators on the platform, not by investors. No one profits from your work but you.</p></div></div>
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Age-verified by Yoti</h4><p>Every creator and subscriber is verified through Yoti DocScan. You know exactly who you're dealing with.</p></div></div>
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Discreet billing</h4><p>Payments processed by CCBill under a discreet descriptor. Nothing identifiable appears on your bank statement.</p></div></div>
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Data stays in the UK</h4><p>All data stored on UK infrastructure, handled under UK GDPR. No third-country transfers.</p></div></div>
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Creators keep their rates</h4><p>No platform dictatorship on pricing. Creators set their own rates and keep the lion's share of revenue.</p></div></div>
+    <div class="feature-item"><div class="feature-dot"></div><div><h4>Safety-first bookings</h4><p>In-person sessions require verified accounts on both sides. Safety information provided at every stage.</p></div></div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="creators">
+  <div class="section-label">For Creators</div>
+  <h2 class="section-title">Work on your <em>own terms</em></h2>
+  <p class="section-body">Whether you're just starting out or already established, Velvet Companions gives you the infrastructure without taking control.</p>
+  <div class="creators-split">
+    <div class="creators-benefits">
+      <div class="benefit"><div class="benefit-check">✓</div><div><h4>Your own site, your own brand</h4><p>Every creator gets a standalone personal site — not just a profile page. Your domain, your aesthetic, your rules.</p></div></div>
+      <div class="benefit"><div class="benefit-check">✓</div><div><h4>Transparent revenue split</h4><p>10% platform fee, nothing hidden. Compare that to OnlyFans' 20%.</p></div></div>
+      <div class="benefit"><div class="benefit-check">✓</div><div><h4>Payment processing sorted</h4><p>CCBill handles billing. Yoti handles age verification. Legal compliance built in. You focus on content.</p></div></div>
+      <div class="benefit"><div class="benefit-check">✓</div><div><h4>Co-ownership, not tenancy</h4><p>As a full member of the cooperative, you own a stake in the platform — not just space on it.</p></div></div>
+      <div class="benefit"><div class="benefit-check">✓</div><div><h4>Privacy and safety</h4><p>Client vetting, session safety protocols, and a private community where creators support each other.</p></div></div>
+    </div>
+    <div class="creator-cta-box">
+      <h3>Join the waitlist</h3>
+      <p>We're onboarding carefully — a small, curated directory to start. If you're interested in joining as a creator, get in touch.</p>
+      <button class="btn-primary" style="width:100%;margin-bottom:0.75rem" onclick="document.getElementById('notify').scrollIntoView({behavior:'smooth'})">Express Interest</button>
+      <p style="font-size:0.78rem;color:var(--cream-faint)">No obligation. We'll reach out when we're ready to onboard.</p>
+    </div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="faq">
+  <div class="section-label">Questions</div>
+  <h2 class="section-title">Frequently <em>asked</em></h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What does discreet billing actually mean?<span class="faq-chevron">+</span></button><div class="faq-a">Payments are processed by CCBill. The charge descriptor on your statement will not reference Velvet Companions or any companion's name — it appears as a generic CCBill reference.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Why do I need to verify my age?<span class="faq-chevron">+</span></button><div class="faq-a">UK law requires age verification for adult content platforms. We use Yoti DocScan. You upload a photo ID and a selfie. Yoti confirms you're over 18 and passes a verified result to us. We never store your ID documents.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Are the companions independent or employees?<span class="faq-chevron">+</span></button><div class="faq-a">Fully independent. Velvet Companions is a directory and technology platform — companions are self-employed creators who set their own rates, availability, and boundaries.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is this legal in the UK?<span class="faq-chevron">+</span></button><div class="faq-a">Yes. Adult content creation and solo sex work are legal in England, Wales, and Scotland. Velvet Companions is a registered UK company operating within the law.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is a creator-owned cooperative?<span class="faq-chevron">+</span></button><div class="faq-a">Creators who join as full members hold shares in Velvet Companions Ltd. Decisions about platform policy, revenue splits, and direction are made collectively.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I cancel a subscription?<span class="faq-chevron">+</span></button><div class="faq-a">Subscriptions can be cancelled at any time through your account settings. You'll retain access until the end of your billing period. CCBill also provides a subscriber portal to manage all subscriptions.</div></div>
+  </div>
+</section>
+<div class="notify-section" id="notify">
+  <h2>Stay in the loop</h2>
+  <p>New companions joining soon. Leave your email and we'll let you know.</p>
+  <form class="notify-form" onsubmit="handleNotify(event)">
+    <input type="email" placeholder="your@email.com" required />
+    <button type="submit">Notify me</button>
+  </form>
+  <p class="notify-success" id="notifySuccess">✓ You're on the list. We'll be in touch.</p>
+  <p style="font-size:0.73rem;color:rgba(245,237,232,0.2);margin-top:1rem">No spam. One email when we're ready.</p>
+</div>
+<footer>
+  <div class="footer-brand">Velvet <span>Companions</span></div>
+  <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Content Policy</a><a href="#">Contact</a></div>
+  <p class="footer-legal">Velvet Companions Ltd · Registered in England &amp; Wales · All companions are independent self-employed adults. Content on this site is intended for adults aged 18 and over. Age verification required. Payments processed by CCBill LLC. velvetcompanions.co.uk</p>
+</footer>
+<script>
+  function filterVibes(vibe,chip){document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));chip.classList.add('active');document.querySelectorAll('.creator-card').forEach(card=>{if(vibe==='all'){card.style.display='';}else{const vibes=(card.dataset.vibes||'').split(' ');card.style.display=vibes.includes(vibe)?'':'none';}});}
+  function toggleFaq(btn){const answer=btn.nextElementSibling;const chevron=btn.querySelector('.faq-chevron');const isOpen=answer.classList.contains('open');document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));document.querySelectorAll('.faq-chevron').forEach(c=>c.classList.remove('open'));if(!isOpen){answer.classList.add('open');chevron.classList.add('open');}}
+  function handleNotify(e){e.preventDefault();e.target.querySelector('button').textContent='✓ Done';e.target.querySelector('button').disabled=true;document.getElementById('notifySuccess').style.display='block';}
+</script>
+</body>
+</html>

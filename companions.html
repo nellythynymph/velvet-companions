@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Companions — Velvet Companions Directory</title>
+<meta name="description" content="Browse verified independent companions. Age-verified, discreet billing, creator-owned platform." />
+<style>
+:root{--deep:#0B0A09;--mid:#161310;--muted:#1E1B17;--card:#211E1A;--gold:#C4A068;--gold-light:#D4B880;--gold-dim:rgba(196,160,104,0.15);--copper:#9B6B4A;--sage:#7A9E8A;--cream:#F5EDE8;--cream-dim:rgba(245,237,232,0.6);--cream-faint:rgba(245,237,232,0.25);--border:rgba(196,160,104,0.12);--border-mid:rgba(196,160,104,0.2);--radius:12px;--font-display:'Georgia',serif;--font-body:system-ui,-apple-system,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--deep);color:var(--cream);font-family:var(--font-body);font-size:16px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;z-index:100;background:rgba(11,10,9,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-brand{font-family:var(--font-display);font-size:1.25rem;letter-spacing:0.02em;}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--cream-faint);}
+.nav-links a:hover{color:var(--gold);transition:color 0.2s;}
+.nav-cta{background:var(--gold);color:var(--deep);border:none;border-radius:100px;padding:0.45rem 1.2rem;font-size:0.78rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s;}
+.page-header{padding:3rem 1.5rem 1.5rem;max-width:900px;margin:0 auto;}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem;}
+.page-header h1{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--cream);line-height:1.2;margin-bottom:0.6rem;}
+.page-header h1 em{font-style:italic;color:var(--gold);}
+.page-header p{color:var(--cream-dim);font-size:0.9rem;max-width:520px;}
+.filters-area{padding:1.5rem 1.5rem 0;max-width:900px;margin:0 auto;}
+.filter-row{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:0.75rem;}
+.filter-label{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cream-faint);white-space:nowrap;}
+.filter-chip{padding:0.35rem 0.9rem;border-radius:100px;background:var(--muted);border:1px solid var(--border);color:var(--cream-dim);font-size:0.78rem;cursor:pointer;transition:all 0.15s;}
+.filter-chip:hover,.filter-chip.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.confirmed-toggle{display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--cream-dim);cursor:pointer;padding:0.35rem 0.9rem;border-radius:100px;border:1px solid var(--border);transition:all 0.15s;}
+.confirmed-toggle input{accent-color:var(--sage);width:14px;height:14px;}
+.results-meta{padding:0.75rem 1.5rem;max-width:900px;margin:0 auto;font-size:0.8rem;color:var(--cream-faint);}
+.grid-area{padding:1rem 1.5rem 4rem;max-width:900px;margin:0 auto;}
+.creator-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;}
+.creator-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color 0.2s,transform 0.2s;cursor:pointer;}
+.creator-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.creator-card.placeholder{opacity:0.45;cursor:default;}
+.creator-card.placeholder:hover{transform:none;border-color:var(--border);}
+.card-photo-wrap{position:relative;width:100%;aspect-ratio:4/5;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+.verified-badge{position:absolute;top:0.6rem;right:0.6rem;background:rgba(11,10,9,0.85);border:1px solid var(--sage);color:var(--sage);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:100px;display:flex;align-items:center;gap:0.25rem;}
+.identity-badges{position:absolute;bottom:0.6rem;left:0.6rem;display:flex;gap:0.35rem;flex-wrap:wrap;}
+.id-badge{background:rgba(11,10,9,0.85);border:1px solid rgba(196,160,104,0.25);color:var(--cream-dim);font-size:0.62rem;letter-spacing:0.06em;padding:0.18rem 0.45rem;border-radius:100px;}
+.card-body{padding:1.1rem 1.25rem 1.25rem;}
+.card-name{font-family:var(--font-display);font-size:1.2rem;color:var(--cream);margin-bottom:0.2rem;}
+.card-tagline{font-size:0.8rem;color:var(--cream-dim);margin-bottom:0.75rem;}
+.card-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.9rem;}
+.tag{padding:0.2rem 0.6rem;border-radius:100px;background:var(--gold-dim);border:1px solid rgba(196,160,104,0.2);color:var(--gold);font-size:0.7rem;}
+.card-price{font-size:0.8rem;color:var(--cream-dim);margin-bottom:0.75rem;}
+.card-price strong{color:var(--cream);}
+.card-btn{width:100%;background:transparent;border:1px solid var(--border-mid);color:var(--cream);border-radius:8px;padding:0.55rem;font-size:0.82rem;cursor:pointer;transition:all 0.15s;}
+.card-btn:hover{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.coming-body{padding:1.75rem;text-align:center;}
+.coming-name{font-family:var(--font-display);font-size:1.1rem;color:rgba(245,237,232,0.4);}
+.coming-body p{font-size:0.85rem;color:var(--cream-faint);margin-top:0.4rem;}
+footer{padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;}
+.footer-brand{font-family:var(--font-display);font-size:1.1rem;color:var(--cream-dim);}
+.footer-brand span{color:var(--gold);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;font-size:0.78rem;letter-spacing:0.05em;color:var(--cream-faint);}
+.footer-links a:hover{color:var(--gold);}
+.footer-legal{font-size:0.73rem;color:rgba(245,237,232,0.2);max-width:520px;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-brand">Velvet <span>Companions</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/companions.html" style="color:var(--gold)">Companions</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/learn.html">Learn</a>
+    <a href="/community.html">Community</a>
+  </div>
+  <a href="/companions.html" class="nav-cta">Browse</a>
+</nav>
+<div class="page-header">
+  <div class="section-label">The Directory</div>
+  <h1>Independent <em>companions</em></h1>
+  <p>Every profile is age-verified by Yoti. Creators are independent — they set their own rates, boundaries, and availability.</p>
+</div>
+<div class="filters-area">
+  <div class="filter-row">
+    <span class="filter-label">Vibe</span>
+    <button class="filter-chip active" onclick="setFilter('vibe','all',this)">All</button>
+    <button class="filter-chip" onclick="setFilter('vibe','intimate',this)">Intimate</button>
+    <button class="filter-chip" onclick="setFilter('vibe','artistic',this)">Artistic</button>
+    <button class="filter-chip" onclick="setFilter('vibe','playful',this)">Playful</button>
+    <button class="filter-chip" onclick="setFilter('vibe','dominant',this)">Dominant</button>
+    <button class="filter-chip" onclick="setFilter('vibe','submissive',this)">Submissive</button>
+    <button class="filter-chip" onclick="setFilter('vibe','fetish',this)">Fetish</button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Identity</span>
+    <button class="filter-chip" onclick="setFilter('identity','all',this)">All</button>
+    <button class="filter-chip" onclick="setFilter('identity','woman',this)">Woman</button>
+    <button class="filter-chip" onclick="setFilter('identity','man',this)">Man</button>
+    <button class="filter-chip" onclick="setFilter('identity','nonbinary',this)">Non-binary</button>
+    <button class="filter-chip" onclick="setFilter('identity','trans',this)">Trans</button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Has disclosed</span>
+    <button class="filter-chip" onclick="setFilter('physical','all',this)">All</button>
+    <button class="filter-chip" onclick="setFilter('physical','has-vulva',this)">Vulva</button>
+    <button class="filter-chip" onclick="setFilter('physical','has-penis',this)">Penis</button>
+    <button class="filter-chip" onclick="setFilter('physical','has-breasts',this)">Breasts</button>
+    <label class="confirmed-toggle"><input type="checkbox" id="confirmedOnly" onchange="applyFilters()" /> Confirmed disclosures only</label>
+  </div>
+</div>
+<div class="results-meta" id="resultsMeta">Showing all companions</div>
+<div class="grid-area">
+  <div class="creator-grid" id="creatorGrid">
+    <div class="creator-card" data-vibes="intimate artistic playful" data-identity="woman trans" data-physical="has-vulva has-breasts" data-disclosed="true">
+      <div class="card-photo-wrap" style="background:linear-gradient(135deg,#1E1B17 0%,#2a2218 100%)">
+        &#x1F338;
+        <div class="verified-badge">&#x2713; Verified</div>
+        <div class="identity-badges"><span class="id-badge">Trans woman</span><span class="id-badge">Post-op</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Nelly the Nymph</div>
+        <div class="card-tagline">Dark romantic · Content creator · South East England</div>
+        <div class="card-tags"><span class="tag">Intimate</span><span class="tag">Artistic</span><span class="tag">Playful</span></div>
+        <div class="card-price">Subscription from <strong>£15/mo</strong> · PPV from <strong>£5</strong></div>
+        <button class="card-btn" onclick="window.open('https://nellythenymph.com','_blank')">View Profile</button>
+      </div>
+    </div>
+    <div class="creator-card placeholder" data-vibes="dominant fetish" data-identity="woman" data-physical="" data-disclosed="false">
+      <div class="card-photo-wrap" style="background:#1E1B17">&#x1F49C;</div>
+      <div class="coming-body"><div class="coming-name">Coming Soon</div><p>A new companion will be joining shortly.</p></div>
+    </div>
+    <div class="creator-card placeholder" data-vibes="artistic submissive" data-identity="nonbinary" data-physical="" data-disclosed="false">
+      <div class="card-photo-wrap" style="background:#1E1B17">&#x1F5A4;</div>
+      <div class="coming-body"><div class="coming-name">Coming Soon</div><p>A new companion will be joining shortly.</p></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-brand">Velvet <span>Companions</span></div>
+  <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="/safety.html">Safety</a><a href="/learn.html">Learn</a><a href="/partners.html">Partners</a></div>
+  <p class="footer-legal">Velvet Companions Ltd · Registered in England &amp; Wales · All companions are independent self-employed adults aged 18+. velvetcompanions.co.uk</p>
+</footer>
+<script>
+const activeFilters={vibe:'all',identity:'all',physical:'all'};
+function setFilter(type,value,el){activeFilters[type]=value;el.closest('.filter-row').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');applyFilters();}
+function applyFilters(){const confirmedOnly=document.getElementById('confirmedOnly').checked;const cards=document.querySelectorAll('.creator-card');let visible=0;cards.forEach(card=>{const vibes=(card.dataset.vibes||'').split(' ');const identities=(card.dataset.identity||'').split(' ');const physicals=(card.dataset.physical||'').split(' ');const disclosed=card.dataset.disclosed==='true';const vibeOk=activeFilters.vibe==='all'||vibes.includes(activeFilters.vibe);const identityOk=activeFilters.identity==='all'||identities.includes(activeFilters.identity);let physicalOk;if(activeFilters.physical==='all'){physicalOk=true;}else if(confirmedOnly){physicalOk=physicals.includes(activeFilters.physical);}else{physicalOk=physicals.includes(activeFilters.physical)||!disclosed;}const show=vibeOk&&identityOk&&physicalOk;card.style.display=show?'':'none';if(show)visible++;});const meta=document.getElementById('resultsMeta');const parts=[];if(activeFilters.vibe!=='all')parts.push(activeFilters.vibe);if(activeFilters.identity!=='all')parts.push(activeFilters.identity);if(activeFilters.physical!=='all')parts.push('has '+activeFilters.physical.replace('has-',''));meta.textContent=parts.length?'Showing '+visible+' companion'+(visible!==1?'s':'')+' · '+parts.join(' · '):'Showing all companions ('+visible+')';}
+</script>
+</body>
+</html>

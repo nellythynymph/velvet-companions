@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creator Community — Velvet Companions</title>
+<style>
+:root{--deep:#0B0A09;--mid:#161310;--muted:#1E1B17;--card:#211E1A;--gold:#C4A068;--gold-light:#D4B880;--gold-dim:rgba(196,160,104,0.15);--sage:#7A9E8A;--cream:#F5EDE8;--cream-dim:rgba(245,237,232,0.6);--cream-faint:rgba(245,237,232,0.25);--border:rgba(196,160,104,0.12);--border-mid:rgba(196,160,104,0.2);--radius:12px;--font-display:'Georgia',serif;--font-body:system-ui,-apple-system,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--deep);color:var(--cream);font-family:var(--font-body);font-size:16px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;z-index:100;background:rgba(11,10,9,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-brand{font-family:var(--font-display);font-size:1.25rem;letter-spacing:0.02em;}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--cream-faint);}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--deep);border:none;border-radius:100px;padding:0.45rem 1.2rem;font-size:0.78rem;font-weight:600;cursor:pointer;}
+section{padding:4rem 1.5rem;max-width:900px;margin:0 auto;}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem;}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--cream);line-height:1.25;margin-bottom:0.75rem;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-body{color:var(--cream-dim);font-size:0.95rem;line-height:1.75;max-width:560px;}
+.coming-soon-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:3rem 2rem;text-align:center;margin-top:2.5rem;}
+.coming-soon-box .icon{font-size:3rem;margin-bottom:1rem;}
+.coming-soon-box h2{font-family:var(--font-display);font-size:1.5rem;color:var(--cream);margin-bottom:0.75rem;}
+.coming-soon-box p{color:var(--cream-dim);font-size:0.9rem;line-height:1.75;max-width:440px;margin:0 auto 1.5rem;}
+.btn-primary{background:var(--gold);color:var(--deep);border:none;border-radius:100px;padding:0.75rem 1.85rem;font-size:0.88rem;font-weight:600;cursor:pointer;transition:background 0.2s;}
+.btn-primary:hover{background:var(--gold-light);}
+.teaser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:2.5rem;}
+.teaser-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;}
+.teaser-card .icon{font-size:1.75rem;margin-bottom:0.75rem;}
+.teaser-card h3{font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:0.4rem;}
+.teaser-card p{font-size:0.85rem;color:var(--cream-dim);line-height:1.6;}
+.notify-form{display:flex;gap:0.5rem;max-width:400px;margin:0 auto;flex-wrap:wrap;}
+.notify-form input{flex:1;min-width:180px;background:var(--muted);border:1px solid var(--border-mid);color:var(--cream);border-radius:8px;padding:0.65rem 1rem;font-size:0.9rem;}
+.notify-form input:focus{outline:none;border-color:var(--gold);}
+.notify-form input::placeholder{color:var(--cream-faint);}
+.notify-form button{background:var(--gold);color:var(--deep);border:none;border-radius:8px;padding:0.65rem 1.2rem;font-size:0.88rem;font-weight:600;cursor:pointer;}
+.divider{border:none;border-top:1px solid var(--border);margin:0 auto;}
+footer{padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;}
+.footer-brand{font-family:var(--font-display);font-size:1.1rem;color:var(--cream-dim);}
+.footer-brand span{color:var(--gold);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;font-size:0.78rem;letter-spacing:0.05em;color:var(--cream-faint);}
+.footer-links a:hover{color:var(--gold);}
+.footer-legal{font-size:0.73rem;color:rgba(245,237,232,0.2);max-width:520px;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-brand">Velvet <span>Companions</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/companions.html">Companions</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/learn.html">Learn</a>
+    <a href="/community.html" style="color:var(--gold)">Community</a>
+  </div>
+  <a href="/companions.html" class="nav-cta">Browse</a>
+</nav>
+<section>
+  <div class="section-label">For Creators</div>
+  <h1 class="section-title">The creator <em>community</em></h1>
+  <p class="section-body">A private space for Velvet Companions creators — to share advice, troubleshoot together, advocate for each other, and build something better than what exists.</p>
+  <div class="coming-soon-box">
+    <div class="icon">&#x1F510;</div>
+    <h2>Creator access only</h2>
+    <p>The community forum is for verified Velvet Companions creators. If you're already a creator, you'll receive your login when we launch. If you'd like to join as a creator, express your interest below.</p>
+    <form class="notify-form" onsubmit="handleNotify(event)" style="margin-bottom:1rem">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit">Express interest</button>
+    </form>
+    <p style="font-size:0.78rem;color:var(--cream-faint)">We'll be in touch about the next onboarding round.</p>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section>
+  <div class="section-label">What to expect</div>
+  <h2 class="section-title">What the community <em>includes</em></h2>
+  <div class="teaser-grid">
+    <div class="teaser-card"><div class="icon">&#x1F4AC;</div><h3>Discussion boards</h3><p>Channels for industry news, platform updates, legal changes, and general support. Moderated by creators, for creators.</p></div>
+    <div class="teaser-card"><div class="icon">&#x1F6E1;&#xFE0F;</div><h3>Safety sharing</h3><p>A private space to flag client concerns, share bad date information, and coordinate on safety without the risks of public social media.</p></div>
+    <div class="teaser-card"><div class="icon">&#x1F4C8;</div><h3>Business advice</h3><p>Discussions on content strategy, pricing, tax, banking, and growing your subscriber base — from people who've actually done it.</p></div>
+    <div class="teaser-card"><div class="icon">&#x2696;&#xFE0F;</div><h3>Legal updates</h3><p>We track changes to UK sex work law, GDPR, Online Safety Act developments, and anything else that affects your livelihood.</p></div>
+    <div class="teaser-card"><div class="icon">&#x1F91D;</div><h3>Cross-promotion</h3><p>Legitimate spaces to collaborate, shout-out, and grow each other's audiences without the spam-fest of public forums.</p></div>
+    <div class="teaser-card"><div class="icon">&#x1F5F3;&#xFE0F;</div><h3>Platform decisions</h3><p>As co-owners, creators vote on major platform decisions. The community is where those conversations happen before they become votes.</p></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-brand">Velvet <span>Companions</span></div>
+  <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="/safety.html">Safety</a><a href="/learn.html">Learn</a><a href="/community.html">Community</a></div>
+  <p class="footer-legal">Velvet Companions Ltd · Registered in England &amp; Wales · Creator community is invite-only. velvetcompanions.co.uk</p>
+</footer>
+<script>
+function handleNotify(e){e.preventDefault();const btn=e.target.querySelector('button');btn.textContent='✓ Done';btn.disabled=true;btn.style.background='var(--sage)';}
+</script>
+</body>
+</html>

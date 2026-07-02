@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learn — Velvet Companions</title>
+<style>
+:root{--deep:#0B0A09;--mid:#161310;--muted:#1E1B17;--card:#211E1A;--gold:#C4A068;--gold-light:#D4B880;--gold-dim:rgba(196,160,104,0.15);--copper:#9B6B4A;--sage:#7A9E8A;--cream:#F5EDE8;--cream-dim:rgba(245,237,232,0.6);--cream-faint:rgba(245,237,232,0.25);--border:rgba(196,160,104,0.12);--border-mid:rgba(196,160,104,0.2);--radius:12px;--font-display:'Georgia',serif;--font-body:system-ui,-apple-system,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--deep);color:var(--cream);font-family:var(--font-body);font-size:16px;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;z-index:100;background:rgba(11,10,9,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-brand{font-family:var(--font-display);font-size:1.25rem;letter-spacing:0.02em;}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--cream-faint);}
+.nav-links a:hover{color:var(--gold);transition:color 0.2s;}
+.nav-cta{background:var(--gold);color:var(--deep);border:none;border-radius:100px;padding:0.45rem 1.2rem;font-size:0.78rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s;}
+.nav-cta:hover{background:var(--gold-light);}
+section{padding:4rem 1.5rem;max-width:900px;margin:0 auto;}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem;}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);color:var(--cream);line-height:1.25;margin-bottom:0.75rem;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-body{color:var(--cream-dim);font-size:0.95rem;line-height:1.75;max-width:560px;}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-top:2rem;}
+.module-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.5rem;cursor:pointer;transition:border-color 0.2s,transform 0.15s;}
+.module-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.module-icon{font-size:2rem;margin-bottom:0.75rem;}
+.module-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);margin-bottom:0.4rem;}
+.module-card h3{font-size:1rem;font-weight:600;color:var(--cream);margin-bottom:0.5rem;}
+.module-card p{font-size:0.85rem;color:var(--cream-dim);line-height:1.65;}
+.module-time{margin-top:0.75rem;font-size:0.75rem;color:var(--cream-faint);letter-spacing:0.04em;}
+.law-block{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;}
+.law-block h3{font-size:0.95rem;font-weight:600;color:var(--cream);margin-bottom:0.35rem;}
+.law-block p{font-size:0.875rem;color:var(--cream-dim);line-height:1.7;}
+.law-block .statute{font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.prose{color:var(--cream-dim);font-size:0.9rem;line-height:1.85;max-width:660px;}
+.prose p{margin-bottom:1rem;}
+.prose h3{color:var(--cream);font-size:1rem;font-weight:600;margin:1.5rem 0 0.5rem;}
+.prose a{color:var(--gold);text-decoration:underline;}
+.divider{border:none;border-top:1px solid var(--border);margin:0 auto;}
+footer{padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;}
+.footer-brand{font-family:var(--font-display);font-size:1.1rem;color:var(--cream-dim);}
+.footer-brand span{color:var(--gold);}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;font-size:0.78rem;letter-spacing:0.05em;color:var(--cream-faint);}
+.footer-links a:hover{color:var(--gold);}
+.footer-legal{font-size:0.73rem;color:rgba(245,237,232,0.2);max-width:520px;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-brand">Velvet <span>Companions</span></a>
+  <div class="nav-links">
+    <a href="/">Directory</a>
+    <a href="/companions.html">Companions</a>
+    <a href="/safety.html">Safety</a>
+    <a href="/learn.html" style="color:var(--gold)">Learn</a>
+    <a href="/community.html">Community</a>
+  </div>
+  <a href="/" class="nav-cta">Browse</a>
+</nav>
+<section>
+  <div class="section-label">Knowledge Base</div>
+  <h1 class="section-title">Know your rights. <em>Know the law.</em></h1>
+  <p class="section-body">Whether you're new to the industry or experienced, understanding the legal landscape in the UK protects you. These guides are written for creators.</p>
+</section>
+<hr class="divider" style="max-width:900px">
+<section>
+  <div class="section-label">Short Guides</div>
+  <h2 class="section-title">Learning <em>modules</em></h2>
+  <p class="section-body">Plain-language summaries of the things that matter most.</p>
+  <div class="module-grid">
+    <div class="module-card" onclick="document.getElementById('law').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x2696;&#xFE0F;</div><div class="module-label">Legal</div><h3>UK sex work law</h3><p>What's legal, what isn't, and what the grey areas actually mean for you as a creator.</p><div class="module-time">5 min read</div></div>
+    <div class="module-card" onclick="document.getElementById('tax').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x1F9FE;</div><div class="module-label">Finance</div><h3>Tax as a self-employed creator</h3><p>Self-assessment, allowable expenses, and what to do if you've never registered for tax before.</p><div class="module-time">7 min read</div></div>
+    <div class="module-card" onclick="document.getElementById('privacy').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x1F512;</div><div class="module-label">Privacy</div><h3>Protecting your identity</h3><p>Separating work from personal life, metadata, and what to do if your real identity is at risk.</p><div class="module-time">6 min read</div></div>
+    <div class="module-card" onclick="document.getElementById('ncii').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x1F4F5;</div><div class="module-label">Rights</div><h3>Non-consensual image sharing</h3><p>Your legal options if someone shares your content without permission. The law is on your side.</p><div class="module-time">4 min read</div></div>
+    <div class="module-card" onclick="document.getElementById('banking').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x1F3E6;</div><div class="module-label">Finance</div><h3>Banking and adult work</h3><p>Which banks are more likely to close your account and what to do when they do.</p><div class="module-time">5 min read</div></div>
+    <div class="module-card" onclick="document.getElementById('dsar').scrollIntoView({behavior:'smooth'})"><div class="module-icon">&#x1F4CB;</div><div class="module-label">Data Rights</div><h3>Your data rights (GDPR / DSAR)</h3><p>What platforms owe you, how to request your data, and when they can legitimately refuse.</p><div class="module-time">4 min read</div></div>
+  </div>
+</section>
+<hr class="divider" style="max-width:900px">
+<section id="law"><div class="section-label">Legal</div><h2 class="section-title">UK sex work <em>law</em></h2><div class="prose"><p>Solo sex work &mdash; including escorting, cam work, and content creation &mdash; is legal in England, Wales, and Scotland. The key word is <em>solo</em>.</p><h3>What is legal</h3><p>Working alone from your own home or meeting clients independently. Creating and selling adult content as an individual. Advertising your own services online. Charging for webcam shows, custom content, or in-person companionship.</p><h3>What is illegal</h3></div><div class="law-block" style="margin-top:1rem"><div class="statute">Sexual Offences Act 2003 &middot; Section 52&ndash;53</div><h3>Controlling / causing prostitution for gain</h3><p>It is illegal for a third party to control or direct someone's sex work in exchange for financial benefit. This is why Velvet Companions does not take a cut of any escort or in-person booking revenue &mdash; ever.</p></div><div class="law-block"><div class="statute">Sexual Offences Act 2003 &middot; Section 51A</div><h3>Kerb crawling / street solicitation</h3><p>Soliciting on the street or kerb crawling remains illegal. This guide is focused on indoor and digital work, where different rules apply.</p></div><div class="law-block"><div class="statute">Modern Slavery Act 2015</div><h3>Trafficking and coercion</h3><p>Trafficking anyone into sex work, or coercing someone through debt, threats, or force, is a serious criminal offence. Report to <a href="https://uglymugs.org">National Ugly Mugs</a> or call 101.</p></div></section>
+<hr class="divider" style="max-width:900px">
+<section id="tax"><div class="section-label">Finance</div><h2 class="section-title">Tax &amp; <em>self-employment</em></h2><div class="prose"><p>If you earn money from content creation or escorting, you are self-employed and must register with HMRC.</p><h3>Registering for Self Assessment</h3><p>Register by 5 October following your first earning year at <a href="https://www.gov.uk/log-in-file-self-assessment-tax-return" target="_blank">gov.uk/self-assessment</a>.</p><h3>Allowable expenses</h3><p>Camera equipment, lingerie worn for shoots, phone bill proportion, website hosting, platform fees. Keep receipts for everything.</p><h3>Discretion</h3><p>HMRC records are confidential. You can describe your trade as "content creator" on your self-assessment.</p></div></section>
+<hr class="divider" style="max-width:900px">
+<section id="privacy"><div class="section-label">Privacy</div><h2 class="section-title">Protecting your <em>identity</em></h2><div class="prose"><p>Your real name, address, and employer are nobody's business but yours.</p><h3>Work name and persona</h3><p>Use a work name clearly separate from your legal name. Your work persona can have its own email, phone, and social accounts.</p><h3>Stripping photo metadata</h3><p>Every phone photo contains EXIF data &mdash; often including GPS coordinates. Strip this before uploading. On Windows: right-click &rarr; Properties &rarr; Details &rarr; Remove Properties. Or use <a href="https://exifpurge.com">ExifPurge</a>.</p><h3>If you're outed</h3><p>Contact the <a href="https://revengepornhelpline.org.uk">Revenge Porn Helpline</a> if intimate images are shared without consent.</p></div></section>
+<hr class="divider" style="max-width:900px">
+<section id="ncii"><div class="section-label">Rights</div><h2 class="section-title">Non-consensual <em>image sharing</em></h2><div class="prose"><p>Sharing intimate images without consent is a criminal offence under the Online Safety Act 2023, even if originally shared consensually.</p><h3>What you can do</h3><p>Report to police (101). Contact the <a href="https://revengepornhelpline.org.uk">Revenge Porn Helpline</a>. Use <a href="https://stopncii.org">StopNCII.org</a> to hash your images so platforms proactively block them.</p><h3>Deepfakes</h3><p>Sharing intimate deepfake images without consent is also illegal under the Online Safety Act 2023.</p></div></section>
+<hr class="divider" style="max-width:900px">
+<section id="banking"><div class="section-label">Finance</div><h2 class="section-title">Banking &amp; <em>account closures</em></h2><div class="prose"><p>Banks can close accounts with 2 months' notice. Some have historically targeted sex workers even where work is entirely legal.</p><h3>Lower-risk banks</h3><p>Fintechs (Starling, Monzo, Tide) have generally been more pragmatic. Credit unions are often the most stable option.</p><h3>Practical steps</h3><p>Keep business and personal accounts separate. Spread funds across two institutions so a closure doesn't leave you without access to money.</p></div></section>
+<hr class="divider" style="max-width:900px">
+<section id="dsar"><div class="section-label">Data Rights</div><h2 class="section-title">Your data <em>rights</em></h2><div class="prose"><p>Under UK GDPR and DPA 2018, you have the right to know what personal data any company holds about you, and to request deletion.</p><h3>Subject Access Request</h3><p>Companies must respond within one calendar month at no charge. This applies to OnlyFans, adult platforms, and Velvet Companions alike.</p><h3>What platforms can legally withhold</h3><p>Safety-related records may be withheld under DPA 2018 Schedule 2 crime prevention exemption. Velvet Companions operates under this exemption for incident reports involving threats or violence. We neither confirm nor deny the existence of such records in response to a DSAR.</p></div></section>
+<footer>
+  <div class="footer-brand">Velvet <span>Companions</span></div>
+  <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Content Policy</a><a href="/safety.html">Safety Hub</a><a href="/learn.html">Learn</a></div>
+  <p class="footer-legal">Velvet Companions Ltd &middot; Registered in England &amp; Wales &middot; All companions are independent self-employed adults aged 18+. This guide is for information only and is not legal advice. velvetcompanions.co.uk</p>
+</footer>
+</body>
+</html>
